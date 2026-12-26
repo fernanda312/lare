@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LARÉ — Área da proprietária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#f5f1ea;font-family:Inter,sans-serif;min-height:100svh}
+a{color:inherit}h1,h2{font-family:Fraunces,serif;font-weight:300}
+.logo{font-family:Fraunces,serif;font-size:28px;letter-spacing:.42em}.logo small{display:block;font-family:Inter;font-size:8px;letter-spacing:.5em;opacity:.75;margin-top:2px}
+.kicker{font-size:10px;letter-spacing:.45em;text-transform:uppercase;opacity:.8;text-align:center}
+#login{min-height:100svh;display:flex;flex-direction:column;padding:22px;background:radial-gradient(90% 60% at 85% 0%,#2a2118,transparent 60%),#000}
+.topo{display:flex;justify-content:space-between;align-items:center}
+.voltar{border:1px solid #fff6;border-radius:999px;padding:10px 18px;text-decoration:none;font-size:13px}
+.cartao{margin:auto;width:100%;max-width:430px;background:linear-gradient(165deg,#171310,#000 85%);border:1px solid #f5f1ea26;border-radius:26px;padding:38px 28px 30px;animation:sobe .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.cartao h1{font-size:36px;text-align:center;margin:12px 0 10px}
+.sub{text-align:center;font-size:14.5px;line-height:1.6;opacity:.8;margin-bottom:24px}
+label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin:16px 0 7px}
+input,textarea{width:100%;background:#111;border:1px solid #ffffff33;color:#fff;border-radius:12px;padding:14px;font:400 15px Inter}
+.btn{background:#f5f1ea;color:#000;border:0;border-radius:999px;padding:15px 24px;font-weight:600;font-size:14px;cursor:pointer;width:100%;margin-top:20px}
+.btn:disabled{opacity:.6}.erro{color:#ff9d8a;font-size:13.5px;min-height:20px;margin-top:12px;text-align:center}
+#painel{display:none;max-width:860px;margin:auto;padding:26px 20px 120px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.acoes a,.acoes button{border:1px solid #fff6;background:none;color:#f5f1ea;border-radius:999px;padding:11px 18px;font:500 13px Inter;cursor:pointer;text-decoration:none}
+#painel h1{font-size:clamp(36px,9vw,56px);margin:34px 0 8px}
+.resumo{opacity:.8;font-size:14.5px;line-height:1.6}
+.casa{background:#0d0b09;border:1px solid #f5f1ea22;border-radius:20px;padding:22px;margin-top:20px}
+.casa h2{font-size:27px;margin-bottom:2px}.casa .fotos{font-size:12.5px;opacity:.7;margin-bottom:8px}
+.grelha{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.apagar{margin-top:16px;background:none;border:1px solid #ff9d8a88;color:#ff9d8a;border-radius:999px;padding:10px 18px;cursor:pointer;font:500 13px Inter}
+.barra{position:fixed;inset:auto 0 0;background:#000e;backdrop-filter:blur(8px);border-top:1px solid #ffffff22;padding:14px 20px;display:none;gap:10px}
+.barra .btn{margin:0;flex:1}.barra .sec{flex:0 0 auto;width:auto;background:none;color:#f5f1ea;border:1px solid #fff6}
+#ok{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#f5f1ea;color:#000;border-radius:999px;padding:13px 22px;font-weight:600;font-size:14px;display:none;z-index:9;white-space:nowrap}
+@media(max-width:560px){.grelha{grid-template-columns:1fr}}
+</style></head><body>
+
+<div id="login">
+  <div class="topo"><span class="logo">LARÉ<small>MAPUTO · MATOLA</small></span><a class="voltar" href="index.html">Ver site</a></div>
+  <form class="cartao" id="formLogin">
+    <p class="kicker">Área da proprietária</p>
+    <h1>Administração</h1>
+    <p class="sub">Esta área é só da proprietária. Entre com o e-mail e a senha da administração para continuar.</p>
+    <label for="email">E-mail da proprietária</label>
+    <input id="email" type="email" autocomplete="username" placeholder="e-mail da administração">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button class="btn" id="btnEntrar" type="submit">Entrar</button>
+    <p class="erro" id="loginErro"></p>
+  </form>
+</div>
+
+<main id="painel">
+  <div class="cab"><span class="logo">LARÉ<small>MAPUTO · MATOLA</small></span>
+    <div class="acoes"><a href="index.html">Ver site</a><button onclick="sair()">Sair</button></div></div>
+  <h1>Casas</h1>
+  <p class="resumo" id="resumo"></p>
+  <div id="lista"></div>
+</main>
+
+<div class="barra" id="barra">
+  <button class="btn sec" onclick="adicionar()">+ Casa</button>
+  <button class="btn sec" onclick="repor()">Repor lista</button>
+  <button class="btn" onclick="guardar()">Guardar alterações</button>
+</div>
+<div id="ok">Guardado. Abra o site para ver.</div>
+
+<script>
+const PADRAO=[{"t": "Casa no Triunfo", "z": "Triunfo", "a": "Triunfo Novo, Maputo", "p": "350.000 MT/mês", "q": 8, "b": 12, "ar": "2.580 m²", "x": "Piscina, deck, cozinha gourmet, sala de estar, sala de jantar e jardim.", "imgs": ["c1-01.jpg", "c1-02.jpg", "c1-03.jpg", "c1-04.jpg", "c1-05.jpg", "c1-06.jpg"]}, {"t": "Casa na Polana", "z": "Polana", "a": "Av. Julius Nyerere, Polana, Maputo", "p": "320.000 MT/mês", "q": 4, "b": 6, "ar": "1.020 m²", "x": "Piscina, sala ampla, cozinha equipada, suítes e estacionamento para 4 carros.", "imgs": ["a3-01.jpg", "a3-02.jpg", "a3-03.jpg", "a3-04.jpg", "a3-05.jpg", "a3-06.jpg"]}, {"t": "Casa em Sommerschield", "z": "Sommerschield", "a": "Sommerschield 1, Maputo", "p": "340.000 MT/mês", "q": 5, "b": 9, "ar": "1.200 m²", "x": "Piscina, jardim, sala com vidro, cozinha equipada e 5 suítes.", "imgs": ["b2-01.jpg", "b2-02.jpg", "b2-03.jpg", "b2-04.jpg", "b2-05.jpg"]}, {"t": "Casa na Costa do Sol", "z": "Costa do Sol", "a": "Av. da Marginal, Costa do Sol, Maputo", "p": "300.000 MT/mês", "q": 6, "b": 6, "ar": "559 m²", "x": "Piscina, área gourmet, sala de estar, sala de jantar e 6 suítes.", "imgs": ["c3-01.jpg", "c3-02.jpg", "c3-03.jpg", "c3-04.jpg", "c3-05.jpg", "c3-06.jpg"]}, {"t": "Casa na Coop", "z": "Coop", "a": "Av. Kenneth Kaunda, Coop, Maputo", "p": "190.000 MT/mês", "q": 4, "b": 5, "ar": "290 m²", "x": "Piscina, sala de estar, cozinha equipada, 4 suítes e estacionamento para 4 carros.", "imgs": ["a4-01.jpg", "a4-02.jpg", "a4-03.jpg", "a4-04.jpg", "a4-05.jpg", "a4-06.jpg"]}, {"t": "Casa no Alto Maé", "z": "Alto Maé", "a": "Av. Eduardo Mondlane, Alto Maé, Maputo", "p": "240.000 MT/mês", "q": 5, "b": 6, "ar": "910 m²", "x": "Sala ampla, cozinha equipada, 5 suítes, jardim e estacionamento.", "imgs": ["b3-01.jpg", "b3-02.jpg", "b3-03.jpg", "b3-04.jpg", "b3-05.jpg"]}, {"t": "Casa na Matola Rio", "z": "Matola Rio", "a": "Matola Rio, Matola", "p": "260.000 MT/mês", "q": 5, "b": 7, "ar": "925 m²", "x": "Piscina, área gourmet, sala com pé-direito duplo, cozinha com ilha e 5 suítes.", "imgs": ["a2-01.jpg", "a2-02.jpg", "a2-03.jpg", "a2-04.jpg", "a2-05.jpg", "a2-06.jpg"]}, {"t": "Casa em Tchumene", "z": "Tchumene", "a": "Tchumene, Matola", "p": "170.000 MT/mês", "q": 5, "b": 5, "ar": "640 m²", "x": "Jardim grande, varanda, sala de estar, cozinha equipada e 5 suítes.", "imgs": ["b4-01.jpg", "b4-02.jpg", "b4-03.jpg", "b4-04.jpg", "b4-05.jpg"]}, {"t": "Casa no Fomento", "z": "Fomento", "a": "Fomento, Matola", "p": "210.000 MT/mês", "q": 5, "b": 7, "ar": "500 m²", "x": "Piscina grande, jardim, sala ampla, cozinha com ilha e estacionamento para 4 carros.", "imgs": ["a1-01.jpg", "a1-02.jpg", "a1-03.jpg", "a1-04.jpg", "a1-05.jpg", "a1-06.jpg"]}, {"t": "Casa na Polana Cimento", "z": "Polana", "a": "Av. 24 de Julho, Polana Cimento, Maputo", "p": "280.000 MT/mês", "q": 7, "b": 8, "ar": "900 m²", "x": "Piscina, sala de estar, sala de jantar, 7 suítes e jardim.", "imgs": ["c2-01.jpg", "c2-02.jpg", "c2-03.jpg", "c2-04.jpg", "c2-05.jpg", "c2-06.jpg"]}, {"t": "Casa em Malhangalene", "z": "Malhangalene", "a": "Malhangalene, Maputo", "p": "230.000 MT/mês", "q": 7, "b": 7, "ar": "1.600 m²", "x": "Sete suítes, sala ampla, cozinha equipada, jardim e estacionamento.", "imgs": ["b1-01.jpg", "b1-02.jpg", "b1-03.jpg", "b1-04.jpg", "b1-05.jpg"]}, {"t": "Casa na Catembe", "z": "Catembe", "a": "Catembe, Maputo", "p": "330.000 MT/mês", "q": 9, "b": 5, "ar": "1.257 m²", "x": "Piscina curva, sala de estar, sala de jantar, quartos com varanda e jardim junto à praia.", "imgs": ["c4-01.jpg", "c4-02.jpg", "c4-03.jpg", "c4-04.jpg", "c4-05.jpg", "c4-06.jpg"]}, {"t": "Casa na Beluluane", "z": "Beluluane", "a": "Beluluane, Matola", "p": "360.000 MT/mês", "q": 7, "b": 9, "ar": "2.184 m²", "x": "Piscina, jardim grande, sala de estar, sala de jantar, cozinha equipada e 7 suítes.", "imgs": ["d1-01.jpg", "d1-02.jpg", "d1-03.jpg", "d1-04.jpg", "d1-05.jpg", "d1-06.jpg"]}, {"t": "Casa na Machava", "z": "Machava", "a": "Machava, Matola", "p": "220.000 MT/mês", "q": 4, "b": 6, "ar": "400 m²", "x": "Casa mobiliada, piscina, sala ampla, cozinha equipada e 4 suítes.", "imgs": ["d2-01.jpg", "d2-02.jpg", "d2-03.jpg", "d2-04.jpg", "d2-05.jpg", "d2-06.jpg"]}, {"t": "Casa na Catembe Praia", "z": "Catembe Praia", "a": "Catembe Praia, Maputo", "p": "380.000 MT/mês", "q": 6, "b": 7, "ar": "800 m²", "x": "Piscina de borda infinita, sala de estar, sala de jantar, área externa e 6 suítes.", "imgs": ["d3-01.jpg", "d3-02.jpg", "d3-03.jpg", "d3-04.jpg", "d3-05.jpg", "d3-06.jpg"]}, {"t": "Casa em Magoanine", "z": "Magoanine", "a": "Magoanine, Maputo", "p": "390.000 MT/mês", "q": 11, "b": 10, "ar": "2.000 m²", "x": "Piscina de borda infinita, sala de cinema, adega, jardim e 9 suítes.", "imgs": ["d4-01.jpg", "d4-02.jpg", "d4-03.jpg", "d4-04.jpg", "d4-05.jpg", "d4-06.jpg"]}, {"t": "Casa na Matola Gare", "z": "Matola Gare", "a": "Matola Gare, Matola", "p": "310.000 MT/mês", "q": 6, "b": 6, "ar": "640 m²", "x": "Piscina, sauna, deck gourmet, sala ampla e 6 suítes.", "imgs": ["d5-01.jpg", "d5-02.jpg", "d5-03.jpg", "d5-04.jpg", "d5-05.jpg", "d5-06.jpg"]}, {"t": "Casa no Bairro Central", "z": "Bairro Central", "a": "Av. Julius Nyerere, Bairro Central, Maputo", "p": "340.000 MT/mês", "q": 4, "b": 4, "ar": "800 m²", "x": "Piscina de borda infinita, sauna, sala ampla, cozinha equipada e 4 suítes.", "imgs": ["d6-01.jpg", "d6-02.jpg", "d6-03.jpg", "d6-04.jpg", "d6-05.jpg", "d6-06.jpg"]}];
+const CHAVE="lare_admin_casas";
+function carregar(){try{const c=JSON.parse(localStorage.getItem(CHAVE)||"null");if(Array.isArray(c)&&c.length)return c}catch(e){}return JSON.parse(JSON.stringify(PADRAO))}
+let CASAS=carregar();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+
+/* entrada protegida — só a proprietária */
+const SB_URL="https://ebinlqzyeisityniwjwd.supabase.co";
+const SB_KEY="sb_publishable_g-R4BDd6LBR1qf9T7-tVEQ_hHpawejQ";
+const EMAIL_ADMIN="rafaelcosta.884@outlook.com";
+const CHAVE_SESSAO="lare_admin_token";
+$("formLogin").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("email").value.trim().toLowerCase(),senha=$("senha").value;
+  $("loginErro").textContent="";
+  if(email!==EMAIL_ADMIN){$("loginErro").textContent="Este e-mail não tem acesso à administração.";return}
+  if(!senha){$("loginErro").textContent="Introduza a senha.";return}
+  $("btnEntrar").disabled=true;$("btnEntrar").textContent="A entrar…";
+  try{
+    const r=await fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password:senha})});
+    const dados=await r.json().catch(()=>({}));
+    if(!r.ok||!dados.access_token)throw new Error("login");
+    sessionStorage.setItem(CHAVE_SESSAO,dados.access_token);
+    abrirPainel();
+  }catch(err){$("loginErro").textContent="E-mail ou senha incorretos."}
+  finally{$("btnEntrar").disabled=false;$("btnEntrar").textContent="Entrar"}
+});
+function sair(){sessionStorage.removeItem(CHAVE_SESSAO);location.reload()}
+function abrirPainel(){$("login").style.display="none";$("painel").style.display="block";$("barra").style.display="flex";desenhar()}
+(async()=>{
+  const token=sessionStorage.getItem(CHAVE_SESSAO);if(!token)return;
+  try{
+    const r=await fetch(SB_URL+"/auth/v1/user",{headers:{apikey:SB_KEY,Authorization:"Bearer "+token}});
+    const u=await r.json().catch(()=>({}));
+    if(r.ok&&(u.email||"").toLowerCase()===EMAIL_ADMIN)abrirPainel();
+    else sessionStorage.removeItem(CHAVE_SESSAO);
+  }catch(e){}
+})();
+
+/* painel — lista nova de casas */
+function campo(i,k,rotulo,tipo){return `<div><label>${rotulo}</label><input data-i="${i}" data-k="${k}" ${tipo?`type="${tipo}"`:""} value="${esc(CASAS[i][k])}"></div>`}
+function desenhar(){
+  $("resumo").textContent=CASAS.length+" casas na lista. Edite nome, bairro, endereço, preço, quartos, banhos, área e descrição. Toque em Guardar alterações no fim.";
+  $("lista").innerHTML=CASAS.map((c,i)=>`<section class="casa">
+    <h2>${esc(c.t)}</h2><p class="fotos">${esc(c.z)} · ${c.imgs?c.imgs.length:0} fotos na galeria</p>
+    <div class="grelha">
+      ${campo(i,"t","Nome da casa")}${campo(i,"z","Bairro")}
+      ${campo(i,"a","Endereço")}${campo(i,"p","Preço")}
+      ${campo(i,"q","Quartos","number")}${campo(i,"b","Banhos","number")}
+      ${campo(i,"ar","Área")}
+    </div>
+    <label>Descrição</label><textarea data-i="${i}" data-k="x" rows="2">${esc(c.x)}</textarea>
+    <button class="apagar" onclick="apagar(${i})">Apagar casa</button>
+  </section>`).join("");
+}
+function recolher(){
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const i=+el.dataset.i,k=el.dataset.k;
+    CASAS[i][k]=(k==="q"||k==="b")?+el.value||0:el.value;
+  });
+}
+function guardar(){
+  recolher();
+  localStorage.setItem(CHAVE,JSON.stringify(CASAS));
+  desenhar();
+  const o=$("ok");o.style.display="block";setTimeout(()=>o.style.display="none",2600);
+}
+function adicionar(){
+  recolher();
+  CASAS.push({t:"Casa nova",z:"Polana",a:"Polana, Maputo",p:"0 MT/mês",q:3,b:2,ar:"",x:"",imgs:CASAS[0]?CASAS[0].imgs:[]});
+  desenhar();scrollTo(0,document.body.scrollHeight);
+}
+function apagar(i){recolher();CASAS.splice(i,1);desenhar()}
+function repor(){
+  if(!confirm("Repor a lista inicial de casas?"))return;
+  localStorage.removeItem(CHAVE);
+  CASAS=JSON.parse(JSON.stringify(PADRAO));
+  desenhar();
+}
+</script></body></html>

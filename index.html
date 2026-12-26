@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LARÉ — Casas em Maputo e Matola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:radial-gradient(120% 70% at 100% 0%,#3a2417 0%,transparent 55%),radial-gradient(120% 70% at 0% 100%,#2a1a12 0%,transparent 55%),linear-gradient(180deg,#000 0%,#160d08 45%,#000 100%);color:#f5ede4;font-family:Manrope,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,#000e,#0009 70%,#0000);backdrop-filter:blur(8px)}
+.logo{font-family:Marcellus,Georgia,serif;font-size:26px;letter-spacing:.38em}
+.desk{display:none;gap:26px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.menuBtn{background:#f5ede4;color:#160d08;border:0;padding:11px 18px;font:500 13px Manrope;cursor:pointer;letter-spacing:.1em}
+nav{position:fixed;inset:0;background:radial-gradient(120% 80% at 100% 0%,#3a2417,transparent 60%),linear-gradient(180deg,#000,#160d08);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:32px;visibility:hidden;opacity:0;transition:.45s}
+nav.open{visibility:visible;opacity:1}nav a{font-family:Marcellus,serif;font-size:38px;font-weight:300;padding:10px 0}
+nav .addr{margin-top:20px;font-size:13px;line-height:1.7;color:#c9b8a6}.close{align-self:flex-end;background:#f5ede4;color:#160d08;border:0;padding:10px 18px;cursor:pointer}
+.hero{height:100svh;display:flex;padding:0;background:radial-gradient(120% 80% at 100% 0%,#3a2417,transparent 60%),linear-gradient(180deg,#000,#160d08)}
+.today{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#c9b8a6}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:300;line-height:1.05}
+h1{font-size:clamp(34px,9vw,76px);margin:12px 0 18px;max-width:900px}
+.heroImg{flex:1;display:flex;cursor:pointer}.heroImg img{width:100%;height:100%;object-fit:contain;object-position:center;animation:fade 1.2s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.heroMeta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;font-size:14px}
+.heroMeta b{font-size:17px}.link{text-decoration:underline;text-underline-offset:4px;cursor:pointer;background:none;border:0;font:500 14px Manrope}
+section{padding:64px 20px;overflow:visible;scroll-margin-top:70px}h2{font-size:clamp(34px,9vw,64px);margin:12px 0 26px}
+.tabs{display:flex;gap:28px;overflow:auto;padding-bottom:12px;scrollbar-width:none}
+.tab{flex:0 0 auto;background:none;border:0;font:500 15px Manrope;cursor:pointer;padding:4px 0;color:#c9b8a6}.tab.on{color:#f5ede4;text-decoration:underline;text-underline-offset:6px}
+.grid{display:grid;gap:52px;margin-top:36px}.card{cursor:pointer}.card img{height:auto}
+.card h3{font-size:28px;margin:16px 0 4px}.card .p{font-weight:600}.card .m{color:#c9b8a6;font-size:13px;margin-top:4px;line-height:1.6}
+.card .ver{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:500}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.quote{}.quote p{font-family:Marcellus,serif;font-size:clamp(26px,7vw,46px);font-weight:300;line-height:1.25;max-width:900px}
+.quote small{display:block;margin-top:18px;font-family:Manrope;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#c9b8a6}
+.txt{font-size:16px;line-height:1.75;color:#e8dccb;max-width:720px}.sobreImg{margin-bottom:28px}
+form{display:grid;gap:12px;margin-top:26px;max-width:560px}input,select{padding:15px;border:0;background:#2a1a12;color:#f5ede4;font:400 15px Manrope;width:100%}input::placeholder{color:#c9b8a6}
+.submit{background:#f5ede4;color:#160d08;border:0;padding:16px;font:600 14px Manrope;cursor:pointer;letter-spacing:.06em}
+footer{padding:48px 20px}.big{font-family:Marcellus,serif;font-size:52px;letter-spacing:.3em}
+footer .cols{display:grid;gap:24px;margin-top:28px;font-size:14px;line-height:1.8;color:#c9b8a6}
+dialog{border:0;padding:0;width:100%;max-width:980px;max-height:100dvh;background:radial-gradient(120% 60% at 100% 0%,#3a2417,transparent 60%),linear-gradient(180deg,#000,#160d08);color:#f5ede4}dialog::backdrop{background:#000c}
+.dlgClose{position:sticky;top:0;float:right;margin:14px;background:#f5ede4;color:#160d08;border:0;padding:11px 18px;cursor:pointer;z-index:2}
+.galMain{width:100%;height:auto}.galRow{display:flex;gap:8px;overflow:auto;padding:10px}.galRow img{width:96px;height:68px;object-fit:contain;background:#160d08;flex:0 0 auto;cursor:pointer;opacity:.55}.galRow img.on{opacity:1;outline:2px solid #f5ede4}
+.dlgBody{padding:22px}.dlgBody h3{font-size:38px;margin:8px 0}.eyebrow{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#c9b8a6}
+.price{font-size:19px;font-weight:600}.meta{color:#c9b8a6;margin-top:6px;line-height:1.6}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:24px 0}.spec{background:linear-gradient(160deg,#3a2417,#160d08);padding:18px}.spec b{font-family:Marcellus,serif;font-size:28px;font-weight:300;display:block}.spec span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#c9b8a6}
+@media(min-width:800px){.desk{display:flex}.menuBtn{display:none}.grid{grid-template-columns:1fr 1fr}section,footer{padding-left:6vw;padding-right:6vw}header{padding:18px 6vw}.specs{grid-template-columns:repeat(4,1fr)}footer .cols{grid-template-columns:repeat(3,1fr)}}
+/* ===== LARÉ editorial animado ===== */
+:root{--copper:#c98a5a;--cream:#f5ede4;--mut:#c9b8a6}
+body{background:radial-gradient(90% 50% at 110% -5%,#4a2c1a 0%,transparent 55%),radial-gradient(80% 45% at -10% 30%,#2e1c11 0%,transparent 55%),radial-gradient(90% 50% at 105% 75%,#3a2417 0%,transparent 55%),linear-gradient(180deg,#000,#170d08 40%,#000 75%,#1d110a)}
+.logo span{display:inline-block;animation:logoIn .9s cubic-bezier(.2,.9,.2,1) both}
+.logo span:nth-child(2){animation-delay:.08s}.logo span:nth-child(3){animation-delay:.16s}.logo span:nth-child(4){animation-delay:.24s}
+@keyframes logoIn{from{opacity:0;transform:translateY(14px) rotate(4deg)}to{opacity:1;transform:none}}
+.menuBtn{transition:.35s}.menuBtn:hover{background:var(--copper);color:#000;letter-spacing:.2em}
+.hero{position:relative;overflow:hidden}
+.heroImg{position:absolute;inset:0}
+.heroImg img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;animation:none}
+.heroImg img.on{opacity:1}
+.heroShade{position:absolute;inset:0;background:linear-gradient(180deg,#0009,transparent 22%,transparent 78%,#170d08);pointer-events:none}
+.heroBar{position:absolute;left:20px;right:20px;bottom:26px;height:2px;background:#ffffff2e;overflow:hidden}
+.heroBar i{display:block;height:100%;width:0;background:var(--copper)}
+.heroBar i.run{animation:bar 5s linear both}@keyframes bar{from{width:0}to{width:100%}}
+.scrollHint{position:absolute;right:22px;bottom:44px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:#f5ede4cc;animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(10px);opacity:1}}
+.intro{padding:84px 20px 10px}
+.intro h2{font-size:clamp(44px,13vw,96px);line-height:.98;margin:16px 0 22px}
+.intro h2 em{font-style:normal;color:var(--copper)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.w>span{display:inline-block;transform:translateY(115%) rotate(3deg);transition:transform .85s cubic-bezier(.2,.9,.2,1)}
+.in .w>span,.w.in>span{transform:none}
+.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
+.stat b{font-family:Marcellus,serif;font-weight:300;font-size:46px;display:block;line-height:1;color:var(--cream)}
+.stat span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+.marquee{overflow:hidden;max-width:100vw;padding:34px 0 6px;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:0;animation:mq 26s linear infinite}
+.marquee span{font-family:Marcellus,serif;font-style:normal;font-weight:300;font-size:30px;padding:0 22px;color:#e8dccb}
+.marquee b{color:var(--copper);font-weight:300;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tabs{gap:10px;padding:6px 0 18px}
+.tab{padding:11px 20px;background:linear-gradient(150deg,#3a2417,#170d08);color:var(--cream);border-radius:999px;transition:.35s}
+.tab.on{background:var(--cream);color:#170d08;text-decoration:none;transform:translateY(-2px)}
+/* mosaico editorial — nada em fila */
+.grid{display:block;margin-top:10px}
+.card{position:relative;margin:0 0 92px;cursor:pointer}
+.card .ph{overflow:hidden;position:relative;background:#170d08}
+.card .ph img{transition:transform 1.1s cubic-bezier(.2,.9,.2,1),opacity .8s}
+.card:active .ph img{transform:none}
+.card .num{position:absolute;z-index:3;font-family:Marcellus,serif;font-style:normal;font-weight:300;font-size:84px;line-height:1;color:#f5ede4;text-shadow:0 10px 34px #000c;pointer-events:none}
+.card .tag{position:absolute;z-index:3;top:16px;left:16px;background:#000a;backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.card .info{position:relative;z-index:2}
+.card h3{font-size:clamp(32px,9vw,52px);margin:0 0 6px}
+.card .p{font-size:19px;color:var(--copper)}
+.card .ver{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:13px 22px;border-radius:999px;background:var(--cream);color:#170d08;text-decoration:none;font-weight:600;transition:.35s}
+.card .peek{position:absolute;z-index:1;width:44%;box-shadow:0 30px 60px #000b}
+.v0 .ph{margin:0 -20px}.v0 .num{top:-44px;right:6px}.v0 .info{margin:-54px 8px 0;background:linear-gradient(150deg,#2e1c11f2,#000f);padding:26px 24px;backdrop-filter:blur(8px)}
+.v1{width:84%;margin-left:auto}.v1 .num{left:-8px;top:38%}.v1 .info{padding:22px 4px 0}.v1 .peek{left:-18%;top:-36px}
+.v2{width:80%}.v2 .num{right:-6px;bottom:120px}.v2 .info{padding:22px 4px 0}.v2 .peek{right:-22%;top:-34px}
+.v3 .ph{margin:0 -20px}.v3 .num{left:8px;top:-52px}.v3 .info{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:24px 2px 0}.v3 .ver{flex:0 0 auto}
+.v4{width:88%;margin:0 auto 92px}.v4 .ph{border-radius:999px 999px 26px 26px}.v4 .num{right:-14px;top:16%}.v4 .info{text-align:center;padding:24px 10px 0}.v4 .m{text-align:center}
+.v5{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}.v5 .num{left:4px;top:-46px}.v5 .info{padding:0}.v5 h3{font-size:30px}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.9,.2,1),transform .9s cubic-bezier(.2,.9,.2,1)}
+.reveal.rl{transform:translateY(46px) rotate(-1.2deg)}.reveal.rr{transform:translateY(46px) rotate(1.2deg)}
+.reveal .ph{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.reveal.in{opacity:1;transform:none}.reveal.in .ph{clip-path:inset(0 0 0 0)}
+.quote p{font-size:clamp(32px,9vw,58px)}
+section h2 em{font-style:normal;color:var(--copper)}
+.sobreImg{border-radius:26px}
+dialog[open]{animation:dlgIn .55s cubic-bezier(.2,.9,.2,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.galMain{transition:opacity .6s}
+footer .big{background:linear-gradient(100deg,#f5ede4,#c98a5a,#f5ede4);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+@media(min-width:800px){.intro{padding-left:6vw;padding-right:6vw}.grid{display:block}.v1,.v2{width:62%}.v4{width:56%}.v5{width:78%}.card{margin-bottom:130px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ===== fonte elegante menor + botões sólidos + vídeo sem zoom ===== */
+*{font-style:normal!important}
+body{font-family:Manrope,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65}
+.logo{font-family:Marcellus,serif;font-size:21px;letter-spacing:.34em}
+h1,h2,h3,.quote p,.marquee span,.card .num,.stat b,.spec b,nav a,footer .big{font-family:Marcellus,Georgia,serif;font-weight:400}
+h1{font-size:clamp(28px,7.5vw,52px);line-height:1.12}
+h2{font-size:clamp(27px,7vw,44px);line-height:1.15;margin:10px 0 20px}
+.intro{padding-top:72px}.intro h2{font-size:clamp(30px,8vw,56px);line-height:1.12}
+.intro h2 em,section h2 em{color:var(--copper)}
+.card h3{font-size:clamp(23px,6vw,34px);line-height:1.18}
+.v5 h3{font-size:23px}.quote p{font-size:clamp(24px,6.5vw,40px);line-height:1.3}
+.marquee span{font-size:21px}.card .num{font-size:54px;opacity:.92}
+.stat b{font-size:34px}.spec b{font-size:23px}.dlgBody h3{font-size:29px;line-height:1.18}
+nav a{font-size:27px;padding:9px 0}footer .big{font-size:38px}
+.txt{font-size:15px;line-height:1.7}.card .p{font-size:16px;font-weight:700}.price{font-size:17px}
+.today,.eyebrow{font-size:10px;letter-spacing:.3em}
+/* botões sólidos degradê preto/castanho — parecem botões */
+.menuBtn,.close,.dlgClose,.submit,.card .ver,.tab{
+ background:linear-gradient(145deg,#4a2c1a 0%,#24150d 52%,#000 100%)!important;color:#f5ede4!important;
+ border:1px solid #c98a5a66;border-radius:999px;box-shadow:0 12px 28px #000a,inset 0 1px 0 #ffffff2e;
+ font-family:Manrope,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+ padding:13px 22px;cursor:pointer;text-decoration:none;transition:transform .3s,box-shadow .3s,background .3s}
+.menuBtn:hover,.close:hover,.dlgClose:hover,.submit:hover,.card .ver:hover{transform:translateY(-2px);box-shadow:0 16px 34px #000c,inset 0 1px 0 #ffffff3d;background:linear-gradient(145deg,#6b3f24,#2e1c11 55%,#000)!important;color:#fff!important;letter-spacing:.14em}
+.submit{width:100%;padding:16px 22px;font-size:13px}
+.tab{padding:11px 19px}.tab.on{background:linear-gradient(145deg,#e8dccb,#c98a5a)!important;color:#170d08!important;transform:translateY(-2px)}
+.card .ver{display:inline-flex;align-items:center;gap:9px;margin-top:16px}
+.desk a{padding:10px 16px;border-radius:999px;background:linear-gradient(145deg,#3a2417,#000);border:1px solid #c98a5a55;box-shadow:0 10px 24px #0009;font-size:11px;font-weight:700;letter-spacing:.14em}
+/* imagens inteiras, sem zoom nem corte */
+.heroImg img{object-fit:contain!important;object-position:center;background:radial-gradient(120% 60% at 100% 0%,#6b3f24,transparent 62%),radial-gradient(120% 60% at 0% 100%,#4a2c1a,transparent 62%),linear-gradient(180deg,#170d08,#000 55%,#24150d)}
+.card .ph img,.card .peek,.sobreImg,.galMain{object-fit:contain;height:auto}
+.card:active .ph img{transform:none}
+video{display:block;width:100%;height:100%;object-fit:contain;background:radial-gradient(120% 60% at 100% 0%,#6b3f24,transparent 62%),radial-gradient(120% 60% at 0% 100%,#4a2c1a,transparent 62%),linear-gradient(180deg,#170d08,#000 55%,#24150d)}
+.heroVideo{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.heroVideo.on{opacity:1}
+.casasVideo{padding:10px 20px 30px}
+.casasVideo .frame{overflow:hidden;border-radius:26px;box-shadow:0 34px 70px #000b;background:linear-gradient(160deg,#3a2417,#000)}
+.casasVideo video{height:auto;aspect-ratio:3/2}
+.casasVideo p{margin-top:16px;color:var(--mut);font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+@media(min-width:800px){.casasVideo{padding-left:6vw;padding-right:6vw}}
+
+/* clima + altas transições, hero só uma imagem */
+.heroOnly{opacity:1!important;will-change:transform;transition:transform .18s linear}
+.heroGlow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(42% 34% at 82% 18%,#ffcf9a55,transparent 70%),radial-gradient(38% 30% at 12% 88%,#c98a5a38,transparent 70%);mix-blend-mode:screen;animation:glowMove 9s ease-in-out infinite alternate}
+@keyframes glowMove{from{transform:translate3d(-2%,-1%,0);opacity:.65}to{transform:translate3d(2%,2%,0);opacity:1}}
+.heroDust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.heroDust i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe2b8;box-shadow:0 0 18px #ffcf9a;opacity:0;animation:dust 7s linear infinite}
+.heroDust i:nth-child(1){left:14%;top:78%}.heroDust i:nth-child(2){left:28%;top:86%;animation-delay:1.2s}.heroDust i:nth-child(3){left:46%;top:74%;animation-delay:2.4s}.heroDust i:nth-child(4){left:63%;top:84%;animation-delay:.7s}.heroDust i:nth-child(5){left:78%;top:76%;animation-delay:3.1s}.heroDust i:nth-child(6){left:90%;top:88%;animation-delay:1.8s}
+@keyframes dust{0%{transform:translateY(0);opacity:0}18%{opacity:.85}100%{transform:translateY(-46vh) translateX(24px);opacity:0}}
+body{background:radial-gradient(90% 42% at 100% 8%,#3a241766,transparent 65%),radial-gradient(80% 36% at 0% 46%,#4a2c1a55,transparent 65%),linear-gradient(180deg,#000,#170d08 42%,#000)}
+section{position:relative}
+.reveal{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal .ph{transition:clip-path 1.25s cubic-bezier(.7,0,.2,1),box-shadow .6s}
+.card{transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.card:active{transform:translateY(-4px)}
+.card .ph img{transition:filter .7s,opacity .7s}
+.card:hover .ph img{filter:brightness(1.07) saturate(1.06)}
+.card .num{transition:transform 1s cubic-bezier(.16,1,.3,1),opacity 1s}
+.card:not(.in) .num{transform:translateY(34px);opacity:0}
+.marquee .track{animation-duration:20s}
+dialog[open]{animation:dlgIn .65s cubic-bezier(.16,1,.3,1)}
+.galMain{transition:opacity .45s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.tab,.menuBtn,.close,.submit,.card .ver{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,background .35s}
+</style><script src="img-swap.js"></script></head><body><header><a class="logo" href="#"><span>L</span><span>A</span><span>R</span><span>É</span></a><div class="desk"><a href="#casas">Casas</a><a href="#sobre">Sobre</a><a href="#avaliar">Avaliar</a><a href="#contacto">Contacto</a></div><button class="menuBtn" onclick="nav.classList.add('open')">Menu</button></header>
+<nav id="nav"><button class="close" onclick="nav.classList.remove('open')">Fechar ✕</button>
+<a href="#" onclick="nav.classList.remove('open')">Início</a><a href="#casas" onclick="nav.classList.remove('open')">Casas</a><a href="#sobre" onclick="nav.classList.remove('open')">Sobre</a><a href="#avaliar" onclick="nav.classList.remove('open')">Avaliar a minha casa</a><a href="#contacto" onclick="nav.classList.remove('open')">Contacto</a>
+<p class="addr">Av. Julius Nyerere, Polana, Maputo<br>ola@lare.co.mz · Seg–Sáb, 08h–18h</p></nav>
+<div class="hero"><div class="heroImg" id="heroImg" onclick="document.getElementById('casas').scrollIntoView({behavior:'smooth'})">
+<img class="on heroOnly" data-hq="hero.jpg" alt="Casa de alto nível com piscina">
+</div><div class="heroGlow" aria-hidden="true"></div><div class="heroDust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="heroShade"></div><p class="scrollHint">Casas</p><div class="heroBar"><i id="heroBar" class="run"></i></div></div>
+<section class="intro"><p class="today reveal">Arrendamento · Maputo e Matola</p>
+<h2 class="split">Casas com <em>presença</em>,<br>para viver bem.</h2>
+<p class="txt reveal">Dezoito casas reais de alto nível, cada uma com galeria completa, preço, endereço, quartos, banhos e área. Toque numa casa e veja tudo.</p>
+<div class="stats">
+<div class="stat reveal"><b data-count="18">0</b><span>Casas</span></div>
+<div class="stat reveal"><b data-count="17">0</b><span>Bairros</span></div>
+<div class="stat reveal"><b data-count="104">0</b><span>Fotografias</span></div>
+</div></section>
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+<section class="casasVideo reveal"><div class="frame"><video id="casasVideo" autoplay muted loop playsinline preload="auto" aria-label="Vídeo das casas"></video></div><p>Vídeo das casas · Maputo e Matola</p></section>
+<section id="casas"><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section class="quote"><p class="split">Casas selecionadas em Maputo e na Matola, com fotos, preço e endereço em cada anúncio.</p><small>LARÉ — Arrendamento e venda</small></section>
+<section id="avaliar"><p class="today">Avaliação gratuita</p><h2 class="split">Avaliar a <em>minha casa</em></h2>
+<p class="txt">Preencha o formulário. Respondemos no mesmo dia útil com o valor estimado de arrendamento ou venda.</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<p class=txt>Pedido recebido. Respondemos hoje.</p>'">
+<input required placeholder="Nome"><input required placeholder="Telefone / WhatsApp"><input required placeholder="Bairro — Maputo ou Matola">
+<select><option>Quero arrendar</option><option>Quero vender</option><option>Só avaliar</option></select>
+<button class="submit">Pedir avaliação</button></form></section>
+<section id="sobre"><p class="today">Sobre</p><h2 class="split">Sobre a <em>LARÉ</em></h2>
+<img class="sobreImg reveal" data-hq="c2-01.jpg" alt="Casa na Polana Cimento" loading="lazy">
+<p class="txt">A LARÉ arrenda e vende casas em Maputo e na Matola. Cada casa da lista tem fotos, preço, endereço, quartos, banhos e área. Toque numa casa para ver todas as fotos e marcar uma visita.</p>
+<p class="txt" style="margin-top:14px">Escritório: Av. Julius Nyerere, Polana, Maputo. Horário: segunda a sábado, das 08h às 18h.</p></section>
+<section id="contacto"><p class="today">Contacto</p><h2 class="split">Alertas de <em>casas novas</em></h2>
+<p class="txt">Receba as casas novas por WhatsApp ou e-mail. Av. Julius Nyerere, Polana, Maputo · ola@lare.co.mz · Segunda a sábado, 08h–18h.</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<p class=txt>Pedido recebido. Respondemos hoje.</p>'">
+<input required placeholder="Nome"><input required placeholder="Telefone / WhatsApp"><input required placeholder="Bairro que procura">
+<button class="submit">Receber alertas</button></form></section>
+<footer><p class="big">LARÉ</p><div class="cols"><p>Av. Julius Nyerere<br>Polana, Maputo</p><p>ola@lare.co.mz<br>Seg–Sáb, 08h–18h</p><p><a href="#avaliar">Avaliar a minha casa</a><br><a href="#contacto">Alertas de casas</a><br><a href="#sobre">Sobre</a></p></div></footer>
+<dialog id="dlg"><button class="dlgClose" onclick="dlg.close()">Fechar ✕</button><div id="dlgBody"></div></dialog>
+<script>
+const CASAS=[{"t": "Casa no Triunfo", "z": "Triunfo", "a": "Triunfo Novo, Maputo", "p": "350.000 MT/mês", "q": 8, "b": 12, "ar": "2.580 m²", "x": "Piscina, deck, cozinha gourmet, sala de estar, sala de jantar e jardim.", "imgs": ["c1-01.jpg", "c1-02.jpg", "c1-03.jpg", "c1-04.jpg", "c1-05.jpg", "c1-06.jpg"]}, {"t": "Casa na Polana", "z": "Polana", "a": "Av. Julius Nyerere, Polana, Maputo", "p": "320.000 MT/mês", "q": 4, "b": 6, "ar": "1.020 m²", "x": "Piscina, sala ampla, cozinha equipada, suítes e estacionamento para 4 carros.", "imgs": ["a3-01.jpg", "a3-02.jpg", "a3-03.jpg", "a3-04.jpg", "a3-05.jpg", "a3-06.jpg"]}, {"t": "Casa em Sommerschield", "z": "Sommerschield", "a": "Sommerschield 1, Maputo", "p": "340.000 MT/mês", "q": 5, "b": 9, "ar": "1.200 m²", "x": "Piscina, jardim, sala com vidro, cozinha equipada e 5 suítes.", "imgs": ["b2-01.jpg", "b2-02.jpg", "b2-03.jpg", "b2-04.jpg", "b2-05.jpg"]}, {"t": "Casa na Costa do Sol", "z": "Costa do Sol", "a": "Av. da Marginal, Costa do Sol, Maputo", "p": "300.000 MT/mês", "q": 6, "b": 6, "ar": "559 m²", "x": "Piscina, área gourmet, sala de estar, sala de jantar e 6 suítes.", "imgs": ["c3-01.jpg", "c3-02.jpg", "c3-03.jpg", "c3-04.jpg", "c3-05.jpg", "c3-06.jpg"]}, {"t": "Casa na Coop", "z": "Coop", "a": "Av. Kenneth Kaunda, Coop, Maputo", "p": "190.000 MT/mês", "q": 4, "b": 5, "ar": "290 m²", "x": "Piscina, sala de estar, cozinha equipada, 4 suítes e estacionamento para 4 carros.", "imgs": ["a4-01.jpg", "a4-02.jpg", "a4-03.jpg", "a4-04.jpg", "a4-05.jpg", "a4-06.jpg"]}, {"t": "Casa no Alto Maé", "z": "Alto Maé", "a": "Av. Eduardo Mondlane, Alto Maé, Maputo", "p": "240.000 MT/mês", "q": 5, "b": 6, "ar": "910 m²", "x": "Sala ampla, cozinha equipada, 5 suítes, jardim e estacionamento.", "imgs": ["b3-01.jpg", "b3-02.jpg", "b3-03.jpg", "b3-04.jpg", "b3-05.jpg"]}, {"t": "Casa na Matola Rio", "z": "Matola Rio", "a": "Matola Rio, Matola", "p": "260.000 MT/mês", "q": 5, "b": 7, "ar": "925 m²", "x": "Piscina, área gourmet, sala com pé-direito duplo, cozinha com ilha e 5 suítes.", "imgs": ["a2-01.jpg", "a2-02.jpg", "a2-03.jpg", "a2-04.jpg", "a2-05.jpg", "a2-06.jpg"]}, {"t": "Casa em Tchumene", "z": "Tchumene", "a": "Tchumene, Matola", "p": "170.000 MT/mês", "q": 5, "b": 5, "ar": "640 m²", "x": "Jardim grande, varanda, sala de estar, cozinha equipada e 5 suítes.", "imgs": ["b4-01.jpg", "b4-02.jpg", "b4-03.jpg", "b4-04.jpg", "b4-05.jpg"]}, {"t": "Casa no Fomento", "z": "Fomento", "a": "Fomento, Matola", "p": "210.000 MT/mês", "q": 5, "b": 7, "ar": "500 m²", "x": "Piscina grande, jardim, sala ampla, cozinha com ilha e estacionamento para 4 carros.", "imgs": ["a1-01.jpg", "a1-02.jpg", "a1-03.jpg", "a1-04.jpg", "a1-05.jpg", "a1-06.jpg"]}, {"t": "Casa na Polana Cimento", "z": "Polana", "a": "Av. 24 de Julho, Polana Cimento, Maputo", "p": "280.000 MT/mês", "q": 7, "b": 8, "ar": "900 m²", "x": "Piscina, sala de estar, sala de jantar, 7 suítes e jardim.", "imgs": ["c2-01.jpg", "c2-02.jpg", "c2-03.jpg", "c2-04.jpg", "c2-05.jpg", "c2-06.jpg"]}, {"t": "Casa em Malhangalene", "z": "Malhangalene", "a": "Malhangalene, Maputo", "p": "230.000 MT/mês", "q": 7, "b": 7, "ar": "1.600 m²", "x": "Sete suítes, sala ampla, cozinha equipada, jardim e estacionamento.", "imgs": ["b1-01.jpg", "b1-02.jpg", "b1-03.jpg", "b1-04.jpg", "b1-05.jpg"]}, {"t": "Casa na Catembe", "z": "Catembe", "a": "Catembe, Maputo", "p": "330.000 MT/mês", "q": 9, "b": 5, "ar": "1.257 m²", "x": "Piscina curva, sala de estar, sala de jantar, quartos com varanda e jardim junto à praia.", "imgs": ["c4-01.jpg", "c4-02.jpg", "c4-03.jpg", "c4-04.jpg", "c4-05.jpg", "c4-06.jpg"]}, {"t": "Casa na Beluluane", "z": "Beluluane", "a": "Beluluane, Matola", "p": "360.000 MT/mês", "q": 7, "b": 9, "ar": "2.184 m²", "x": "Piscina, jardim grande, sala de estar, sala de jantar, cozinha equipada e 7 suítes.", "imgs": ["d1-01.jpg", "d1-02.jpg", "d1-03.jpg", "d1-04.jpg", "d1-05.jpg", "d1-06.jpg"]}, {"t": "Casa na Machava", "z": "Machava", "a": "Machava, Matola", "p": "220.000 MT/mês", "q": 4, "b": 6, "ar": "400 m²", "x": "Casa mobiliada, piscina, sala ampla, cozinha equipada e 4 suítes.", "imgs": ["d2-01.jpg", "d2-02.jpg", "d2-03.jpg", "d2-04.jpg", "d2-05.jpg", "d2-06.jpg"]}, {"t": "Casa na Catembe Praia", "z": "Catembe Praia", "a": "Catembe Praia, Maputo", "p": "380.000 MT/mês", "q": 6, "b": 7, "ar": "800 m²", "x": "Piscina de borda infinita, sala de estar, sala de jantar, área externa e 6 suítes.", "imgs": ["d3-01.jpg", "d3-02.jpg", "d3-03.jpg", "d3-04.jpg", "d3-05.jpg", "d3-06.jpg"]}, {"t": "Casa em Magoanine", "z": "Magoanine", "a": "Magoanine, Maputo", "p": "390.000 MT/mês", "q": 11, "b": 10, "ar": "2.000 m²", "x": "Piscina de borda infinita, sala de cinema, adega, jardim e 9 suítes.", "imgs": ["d4-01.jpg", "d4-02.jpg", "d4-03.jpg", "d4-04.jpg", "d4-05.jpg", "d4-06.jpg"]}, {"t": "Casa na Matola Gare", "z": "Matola Gare", "a": "Matola Gare, Matola", "p": "310.000 MT/mês", "q": 6, "b": 6, "ar": "640 m²", "x": "Piscina, sauna, deck gourmet, sala ampla e 6 suítes.", "imgs": ["d5-01.jpg", "d5-02.jpg", "d5-03.jpg", "d5-04.jpg", "d5-05.jpg", "d5-06.jpg"]}, {"t": "Casa no Bairro Central", "z": "Bairro Central", "a": "Av. Julius Nyerere, Bairro Central, Maputo", "p": "340.000 MT/mês", "q": 4, "b": 4, "ar": "800 m²", "x": "Piscina de borda infinita, sauna, sala ampla, cozinha equipada e 4 suítes.", "imgs": ["d6-01.jpg", "d6-02.jpg", "d6-03.jpg", "d6-04.jpg", "d6-05.jpg", "d6-06.jpg"]}];
+try{const _s=JSON.parse(localStorage.getItem('lare_admin_casas')||'null');if(Array.isArray(_s)&&_s.length){const _novas=CASAS.filter(c=>!_s.some(x=>x.t===c.t));CASAS.length=0;CASAS.push(..._s,..._novas)}}catch(e){}
+const cats=['Todas','Prime','Novas','Destaques'];
+tabs.innerHTML=cats.map((z,i)=>`<button class="tab ${i?'':'on'}" onclick="filtra('${z}',this)">${z}</button>`).join('');
+function render(list){grid.innerHTML=list.map((c,n)=>{const i=CASAS.indexOf(c);const v=n%6;const peek=(v==1||v==2)?`<img class="peek" loading="lazy" data-hq="${c.imgs[1]}" alt="">`:'';const dir=v==1?'rr':v==2?'rl':'';
+return `<article class="card v${v} reveal ${dir}" onclick="abre(${i})"><span class="num">${String(n+1).padStart(2,'0')}</span><div class="ph"><span class="tag">${c.z}</span><img loading="lazy" data-hq="${c.imgs[0]}" alt="${c.t}"></div>${peek}<div class="info"><div><h3>${c.t}</h3><p class="p">${c.p}</p><p class="m">${c.a}<br>${c.q} quartos · ${c.b} banhos · ${c.ar} · ${c.imgs.length} fotos</p></div><span class="ver">Ver a casa →</span></div></article>`}).join('');obs();}function filtra(z,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');const num=c=>parseInt(c.p.replace(/\D/g,''));render(z=='Todas'?CASAS:z=='Prime'?CASAS.filter(c=>num(c)>=300000):z=='Novas'?CASAS.slice(6):CASAS.slice(0,6));obs();}
+let galTimer=null;
+function abre(i){const c=CASAS[i];
+dlgBody.innerHTML=`<img class="galMain" id="galMain" data-hq="${c.imgs[0]}" alt="${c.t}">
+<div class="galRow" id="galRow">${c.imgs.map((s,j)=>`<img loading="lazy" data-hq="${s}" class="${j?'':'on'}" onclick="troca(${j},this)" alt="Foto ${j+1} de ${c.t}">`).join('')}</div>
+<div class="dlgBody"><p class="eyebrow">${c.z} · Arrendamento</p><h3>${c.t}</h3><p class="price">${c.p}</p><p class="meta">${c.a}</p>
+<div class="specs"><div class="spec"><b>${c.q}</b><span>Quartos</span></div><div class="spec"><b>${c.b}</b><span>Banhos</span></div><div class="spec"><b>${c.ar}</b><span>Área</span></div><div class="spec"><b>${c.imgs.length}</b><span>Fotos</span></div></div>
+<p class="txt">${c.x}</p><p class="txt" style="margin-top:12px">Endereço: ${c.a}. Preço: ${c.p}. Marque uma visita no formulário abaixo.</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<p class=txt>Visita pedida para ${c.t}. Confirmamos hoje.</p>'"><input required placeholder="Nome"><input required placeholder="Telefone / WhatsApp"><input type="date" required><button class="submit">Marcar visita</button></form></div>`;
+dlg.showModal();dlg.scrollTop=0;
+let j=0;clearInterval(galTimer);
+galTimer=setInterval(()=>{if(!dlg.open){clearInterval(galTimer);return}j=(j+1)%c.imgs.length;const row=document.getElementById('galRow');if(row)troca(j,row.children[j],true)},3200);}
+function troca(j,el,auto){const main=document.getElementById('galMain');if(!main)return;main.dataset.hq=el.dataset.hq;delete main.dataset.done;hqFill(document);document.querySelectorAll('.galRow img').forEach(t=>t.classList.remove('on'));el.classList.add('on');if(auto)el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+function obs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
+render(CASAS);obs();
+// escritas animadas palavra a palavra
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const o=document.createElement('span');o.className='w';o.innerHTML=`<span>${w}</span>`;f.append(o)});c.replaceWith(f)}else if(c.tagName!='BR')walk(c)})};walk(el);
+el.querySelectorAll('.w>span').forEach((w,i)=>w.style.transitionDelay=(i*70)+'ms');el.classList.add('reveal');});
+// marquee de bairros
+const bairros=[...new Set(CASAS.map(c=>c.z))];
+mq.innerHTML=(bairros.map(z=>`<span>${z}</span><b>·</b>`).join('')).repeat(2);
+// contadores
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const end=+e.target.dataset.count;const t0=performance.now();
+const tick=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// hero: só esta imagem, clima por luz e parallax suave sem zoom
+addEventListener('scroll',()=>{const y=Math.min(scrollY,innerHeight);document.querySelector('.heroOnly').style.transform=`translateY(${y*.12}px)`;document.querySelector('.heroShade').style.opacity=.55+y/innerHeight*.45},{passive:true});
+obs();
+
+</script><script>
+const HQ_LOCAL={"a1-01.jpg": "assets/img/a1-01.jpg", "a1-02.jpg": "assets/img/a1-02.jpg", "a1-03.jpg": "assets/img/a1-03.jpg", "a1-04.jpg": "assets/img/a1-04.jpg", "a1-05.jpg": "assets/img/a1-05.jpg", "a1-06.jpg": "assets/img/a1-06.jpg", "a2-01.jpg": "assets/img/a2-01.jpg", "a2-02.jpg": "assets/img/a2-02.jpg", "a2-03.jpg": "assets/img/a2-03.jpg", "a2-04.jpg": "assets/img/a2-04.jpg", "a2-05.jpg": "assets/img/a2-05.jpg", "a2-06.jpg": "assets/img/a2-06.jpg", "a3-01.jpg": "assets/img/a3-01.jpg", "a3-02.jpg": "assets/img/a3-02.jpg", "a3-03.jpg": "assets/img/a3-03.jpg", "a3-04.jpg": "assets/img/a3-04.jpg", "a3-05.jpg": "assets/img/a3-05.jpg", "a3-06.jpg": "assets/img/a3-06.jpg", "a4-01.jpg": "assets/img/a4-01.jpg", "a4-02.jpg": "assets/img/a4-02.jpg", "a4-03.jpg": "assets/img/a4-03.jpg", "a4-04.jpg": "assets/img/a4-04.jpg", "a4-05.jpg": "assets/img/a4-05.jpg", "a4-06.jpg": "assets/img/a4-06.jpg", "b1-01.jpg": "assets/img/b1-01.jpg", "b1-02.jpg": "assets/img/b1-02.jpg", "b1-03.jpg": "assets/img/b1-03.jpg", "b1-04.jpg": "assets/img/b1-04.jpg", "b1-05.jpg": "assets/img/b1-05.jpg", "b2-01.jpg": "assets/img/b2-01.jpg", "b2-02.jpg": "assets/img/b2-02.jpg", "b2-03.jpg": "assets/img/b2-03.jpg", "b2-04.jpg": "assets/img/b2-04.jpg", "b2-05.jpg": "assets/img/b2-05.jpg", "b3-01.jpg": "assets/img/b3-01.jpg", "b3-02.jpg": "assets/img/b3-02.jpg", "b3-03.jpg": "assets/img/b3-03.jpg", "b3-04.jpg": "assets/img/b3-04.jpg", "b3-05.jpg": "assets/img/b3-05.jpg", "b4-01.jpg": "assets/img/b4-01.jpg", "b4-02.jpg": "assets/img/b4-02.jpg", "b4-03.jpg": "assets/img/b4-03.jpg", "b4-04.jpg": "assets/img/b4-04.jpg", "b4-05.jpg": "assets/img/b4-05.jpg", "c1-01.jpg": "assets/img/c1-01.jpg", "c1-02.jpg": "assets/img/c1-02.jpg", "c1-03.jpg": "assets/img/c1-03.jpg", "c1-04.jpg": "assets/img/c1-04.jpg", "c1-05.jpg": "assets/img/c1-05.jpg", "c1-06.jpg": "assets/img/c1-06.jpg", "c2-01.jpg": "assets/img/c2-01.jpg", "c2-02.jpg": "assets/img/c2-02.jpg", "c2-03.jpg": "assets/img/c2-03.jpg", "c2-04.jpg": "assets/img/c2-04.jpg", "c2-05.jpg": "assets/img/c2-05.jpg", "c2-06.jpg": "assets/img/c2-06.jpg", "c3-01.jpg": "assets/img/c3-01.jpg", "c3-02.jpg": "assets/img/c3-02.jpg", "c3-03.jpg": "assets/img/c3-03.jpg", "c3-04.jpg": "assets/img/c3-04.jpg", "c3-05.jpg": "assets/img/c3-05.jpg", "c3-06.jpg": "assets/img/c3-06.jpg", "c4-01.jpg": "assets/img/c4-01.jpg", "c4-02.jpg": "assets/img/c4-02.jpg", "c4-03.jpg": "assets/img/c4-03.jpg", "c4-04.jpg": "assets/img/c4-04.jpg", "c4-05.jpg": "assets/img/c4-05.jpg", "c4-06.jpg": "assets/img/c4-06.jpg", "d1-01.jpg": "assets/img/d1-01.webp", "d1-02.jpg": "assets/img/d1-02.webp", "d1-03.jpg": "assets/img/d1-03.webp", "d1-04.jpg": "assets/img/d1-04.webp", "d1-05.jpg": "assets/img/d1-05.webp", "d1-06.jpg": "assets/img/d1-06.webp", "d2-01.jpg": "assets/img/d2-01.webp", "d2-02.jpg": "assets/img/d2-02.webp", "d2-03.jpg": "assets/img/d2-03.webp", "d2-04.jpg": "assets/img/d2-04.webp", "d2-05.jpg": "assets/img/d2-05.webp", "d2-06.jpg": "assets/img/d2-06.webp", "d3-01.jpg": "assets/img/d3-01.jpg", "d3-02.jpg": "assets/img/d3-02.jpg", "d3-03.jpg": "assets/img/d3-03.jpg", "d3-04.jpg": "assets/img/d3-04.jpg", "d3-05.jpg": "assets/img/d3-05.jpg", "d3-06.jpg": "assets/img/d3-06.jpg", "d4-01.jpg": "assets/img/d4-01.jpg", "d4-02.jpg": "assets/img/d4-02.jpg", "d4-03.jpg": "assets/img/d4-03.jpg", "d4-04.jpg": "assets/img/d4-04.jpg", "d4-05.jpg": "assets/img/d4-05.jpg", "d4-06.jpg": "assets/img/d4-06.jpg", "d5-01.jpg": "assets/img/d5-01.jpg", "d5-02.jpg": "assets/img/d5-02.jpg", "d5-03.jpg": "assets/img/d5-03.jpg", "d5-04.jpg": "assets/img/d5-04.jpg", "d5-05.jpg": "assets/img/d5-05.jpg", "d5-06.jpg": "assets/img/d5-06.jpg", "d6-01.jpg": "assets/img/d6-01.jpg", "d6-02.jpg": "assets/img/d6-02.jpg", "d6-03.jpg": "assets/img/d6-03.jpg", "d6-04.jpg": "assets/img/d6-04.jpg", "d6-05.jpg": "assets/img/d6-05.jpg", "d6-06.jpg": "assets/img/d6-06.jpg", "hero.jpg": "assets/img/hero.jpg"};
+function hqFill(root){for(const el of root.querySelectorAll('[data-hq]:not([data-done])')){el.dataset.done=1;el.src=HQ_LOCAL[el.dataset.hq];}}
+new MutationObserver(()=>hqFill(document)).observe(document.body,{childList:true,subtree:true});hqFill(document);
+</script>
+<script>
+(async()=>{try{const cv=document.getElementById('casasVideo');cv.src='assets/video/casas-loop.mp4';cv.addEventListener('canplay',()=>cv.play().catch(()=>{}),{once:true});cv.load();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)cv.play().catch(()=>{})}),{threshold:.25}).observe(cv);}catch(e){}})();
+</script></body></html>
